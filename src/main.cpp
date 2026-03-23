@@ -6,8 +6,8 @@
 #include <U8g2lib.h>
 
 /* WIFI */
-const char* WIFI_SSID = "Nokia 3310";
-const char* WIFI_PASS = "tyrese12345";
+const char* WIFI_SSID = "MonaConnect";
+const char* WIFI_PASS = "";
 
 /* API */
 const char* API_URL = "https://ecse3038-lab5-tester.onrender.com/message";
@@ -24,7 +24,7 @@ U8G2_SSD1309_128X64_NONAME0_F_4W_HW_SPI oled(
 
 /* TIMING */
 unsigned long lastRequest = 0;
-const unsigned long interval = 3000; //3seconds
+const unsigned long interval = 3000; //3seconds (request time)
 
 void setupWiFi() {
   WiFi.mode(WIFI_STA);
@@ -63,7 +63,6 @@ void displayMessage(String line1, String line2) {
 }
 
 void fetchMessage() {
-
   if (WiFi.status() != WL_CONNECTED) {
     Serial.println("WiFi not connected");
     return;
@@ -86,7 +85,6 @@ void fetchMessage() {
     Serial.println(payload);
 
     JsonDocument doc;
-
     DeserializationError error = deserializeJson(doc, payload);
 
     if (error) {
